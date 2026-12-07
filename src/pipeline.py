@@ -1,9 +1,11 @@
 """Shared backtest pipeline used by all strategy experiments (paper Section 4)."""
 
 import numpy as np
+import pandas as pd
 
 from src import config
 from src.formation import fill_within_day, stack_formation
+from src.performance import performance_table
 from src.strategies import (
     STRATEGIES, buy_and_hold_returns, daily_returns, eligible_mask, intraday_index_returns,
     pair_returns, scores, select_top,
@@ -67,6 +69,21 @@ def all_strategy_returns(study: dict, target_minutes: int | None = None) -> dict
     for name in STRATEGIES:
         res = run_strategy(study, name, target_minutes)
         out[name] = {"gross": res["gross"], "net": res["net"], "n_positions": res["n_positions"]}
+    return out
+
+
+def performance_tables(
+    returns: dict[str, dict[str, np.ndarray]], keep: np.ndarray, rf_daily: np.ndarray, names: list[str]
+) -> dict[str, pd.DataFrame]:
+    """Tables 3-4 layout: rows = strategies, columns = daily and annual statistics, before and after costs.
+
+    ``returns`` is the output of ``all_strategy_returns``; ``keep`` the day mask of the evaluation window.
+    BHS has no transaction costs (its gross and net series coincide).
+    """
+    out = {}
+    for kind, label in (("gross", "before_costs"), ("net", "after_costs")):
+        series = {n: returns[n][kind][keep] for n in names}
+        out[label] = performance_table(series, rf_daily[keep])
     return out
 
 
