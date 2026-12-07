@@ -7,6 +7,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import sys
+
 from data.data_loader import load_study_inputs
 from src import config
 from src.pipeline import all_strategy_returns, evaluation_window, performance_tables, prepare_study
@@ -45,7 +47,7 @@ def plot_growth(res: dict, study: dict, path: str) -> None:
 
 
 def main() -> None:
-    study = prepare_study(load_study_inputs())
+    study = prepare_study(load_study_inputs(full="--full" in sys.argv))
     res = all_strategy_returns(study)
     growth = growth_summary(res, study)
     growth.to_csv(f"{config.RESULTS_DIR}/exp4_growth_of_1usd.csv")

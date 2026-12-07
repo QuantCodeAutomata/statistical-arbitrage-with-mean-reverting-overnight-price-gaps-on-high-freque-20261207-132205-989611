@@ -383,15 +383,15 @@ def load_universe(n: int | None = None, require_all: bool = False) -> dict[str, 
     return out
 
 
-def load_study_inputs(n: int | None = None) -> dict:
+def load_study_inputs(n: int | None = None, full: bool = False) -> dict:
     """Everything the experiments need, aligned on the index-proxy trading calendar.
 
     Stocks are the top-``n`` of the liquidity ranking whose minute panels are cached
-    (run ``python -m data.data_loader --prefetch`` first). Returns a dict with
+    (run ``python -m data.data_loader --prefetch`` first); ``full`` selects the paper's universe size. Returns a dict with
     dates (D,), tickers (S,), prices (S, D, 391) float32 (NaN on days without data),
     index_prices (D, 391), member (S, D) bool, rf_daily (D,) and meta.
     """
-    n = n or config.UNIVERSE_SIZE_RUN
+    n = n or (config.UNIVERSE_SIZE_PAPER if full else config.UNIVERSE_SIZE_RUN)
     index_panel = load_minute_panel(config.INDEX_PROXY_TICKER)
     dates = index_panel["dates"]
     universe = load_universe(n)

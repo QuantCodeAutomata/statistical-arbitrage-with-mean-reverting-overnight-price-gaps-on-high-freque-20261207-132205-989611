@@ -3,6 +3,8 @@
 import numpy as np
 import pandas as pd
 
+import sys
+
 from data.data_loader import load_study_inputs
 from src import config
 from src.performance import annualised_return
@@ -46,7 +48,7 @@ def interpolate_zero(costs: np.ndarray, values: np.ndarray) -> float:
 
 
 def main() -> None:
-    study = prepare_study(load_study_inputs())
+    study = prepare_study(load_study_inputs(full="--full" in sys.argv))
     keep = evaluation_window(study)
     table5 = target_time_sweep(study, keep, config.TARGET_TIMES_TABLE5)
     table5.to_csv(f"{config.RESULTS_DIR}/exp5_table5_target_times.csv")

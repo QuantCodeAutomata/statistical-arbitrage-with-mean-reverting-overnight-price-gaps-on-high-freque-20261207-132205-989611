@@ -2,13 +2,15 @@
 
 import pandas as pd
 
+import sys
+
 from data.data_loader import load_study_inputs
 from src import config
 from src.pipeline import all_strategy_returns, evaluation_window, performance_tables, prepare_study, run_strategy
 
 
 def main() -> None:
-    study = prepare_study(load_study_inputs())
+    study = prepare_study(load_study_inputs(full="--full" in sys.argv))
     keep = evaluation_window(study)
     res = all_strategy_returns(study)
     tables = performance_tables(res, keep, study["rf_daily"], ["JDS"])
