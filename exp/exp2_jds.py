@@ -9,6 +9,24 @@ from src import config
 from src.pipeline import all_strategy_returns, evaluation_window, performance_tables, prepare_study, run_strategy
 
 
+def universe_sensitivity() -> pd.DataFrame:
+    """JDS annualised mean return before/after costs and daily mean gross return at several universe sizes."""
+    rows = []
+    for n in config.SENSITIVITY_UNIVERSE_SIZES:
+        study = prepare_study(load_study_inputs(n=n))
+        keep = evaluation_window(study)
+        res = run_strategy(study, "JDS")
+        rows.append({
+            "ranked_top_n": n, "universe_size": len(study["tickers"]),
+            "mean_positions_per_day": float(res["n_positions"][keep].mean()),
+            "daily_mean_before_costs": float(res["gross"][keep].mean()),
+            "daily_mean_after_costs": float(res["net"][keep].mean()),
+        })
+    return pd.DataFrame(rows).set_index("ranked_top_n")
+
+
+
+
 def main() -> None:
     study = prepare_study(load_study_inputs(full="--full" in sys.argv))
     keep = evaluation_window(study)
@@ -28,6 +46,10 @@ def main() -> None:
     })
     diag.to_csv(f"{config.RESULTS_DIR}/exp2_jds_diagnostics.csv", header=["value"])
     print(diag)
+    if "--full" not in sys.argv:
+        sens = universe_sensitivity()
+        sens.to_csv(f"{config.RESULTS_DIR}/exp2_universe_sensitivity.csv")
+        print(sens)
 
 
 if __name__ == "__main__":

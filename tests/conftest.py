@@ -27,3 +27,18 @@ def synthetic_panel(days: int, gap_days: dict[int, float], seed: int = 0, sigma:
 @pytest.fixture(scope="session")
 def gap_panel() -> np.ndarray:
     return synthetic_panel(60, {45: 0.02, 50: -0.02})
+
+
+@pytest.fixture(scope="session")
+def market_slice(request) -> dict[str, dict]:
+    """Minute panels of two liquid stocks for Q1 2015, loaded once through data/data_loader.py (cached on disk)."""
+    import os
+
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    if not os.environ.get("DATALOADER_API_KEY"):
+        pytest.skip("DATALOADER_API_KEY not set")
+    from data.data_loader import load_minute_panel
+
+    return {t: load_minute_panel(t, "2015-01-02", "2015-03-31", "2015-03-31") for t in ("AAPL", "SPY")}

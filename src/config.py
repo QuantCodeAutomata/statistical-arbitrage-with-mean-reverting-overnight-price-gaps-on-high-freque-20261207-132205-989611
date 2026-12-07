@@ -11,7 +11,8 @@ SAMPLE_START_RUN = "2004-01-01"  # first day of the executed sample (minute bars
 SAMPLE_END_RUN = "2015-12-31"  # last day of the executed sample
 UNIVERSE_ASOF = "2004-01-02"  # as-of date of the stock universe / identity date of tickers (first executed sample day)
 UNIVERSE_SIZE_PAPER = 984  # stocks ever in the S&P 500 over 1998-2015 (Section 4.1)
-UNIVERSE_SIZE_RUN = 60  # top-N S&P 500 members at UNIVERSE_ASOF by average dollar volume (reduced to fit the download time limit)
+UNIVERSE_SIZE_RUN = 100  # top-N S&P 500 members at UNIVERSE_ASOF by average dollar volume (reduced to fit the download time limit)
+SENSITIVITY_UNIVERSE_SIZES = [10, 20, 40, 70, 100]  # liquidity-ranked universe sizes of the JDS sensitivity check (not in the paper)
 LIQUIDITY_WINDOW_DAYS = 20  # trading days before UNIVERSE_ASOF used to rank dollar volume (not specified in the paper)
 INDEX_PROXY_TICKER = "SPY"  # ETF tracking the S&P 500 (the cash index is not entitled)
 MINUTES_PER_DAY = 391  # price points per day, 9:30-16:00 ET inclusive (Section 3)
@@ -43,4 +44,4 @@ WINDOWS_3Y = [("2004-01-01", "2006-12-31"), ("2007-01-01", "2009-12-31"), ("2010
 # ---------------------------------------------------------------- exp_5 robustness (Section 5.3)
 TARGET_TIMES_TABLE5 = [20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220]  # Table 5 target times, minutes
 TARGET_TIMES_TABLE6 = [5, 35, 65, 95]  # Table 6 target times, minutes
-BREAKEVEN_GRID_BPS = [20, 25, 30, 35, 40, 45, 50, 60, 70, 80]  # round-trip cost grid for the breakeven search, bps (the paper reports 35-40)
+BREAKEVEN_GRID_BPS = [0, 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80]  # round-trip cost grid for the breakeven search, bps (the paper reports 35-40)

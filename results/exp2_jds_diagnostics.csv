@@ -1,8 +1,8 @@
 ,value
 days,2980
-universe_size,48
-days_traded,2978
-mean_positions_per_traded_day,9.25285426460712
-days_with_10_positions,2258
+universe_size,78
+days_traded,2980
+mean_positions_per_traded_day,9.835570469798657
+days_with_10_positions,2793
 sample_start,2004-03-03
 sample_end,2015-12-31
